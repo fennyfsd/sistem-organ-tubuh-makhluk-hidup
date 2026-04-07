@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Sistem Organ Interaktif</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #111;
+  color: white;
+}
+
+/* ORGAN */
+.organ {
+  display: inline-block;
+  margin: 15px;
+  padding: 20px;
+  border-radius: 10px;
+  background: orange;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+/* HOVER */
+.organ:hover {
+  transform: scale(1.2);
+}
+
+/* ZOOM AKTIF */
+.zoom {
+  transform: scale(1.8);
+  background: red;
+}
+
+/* ANIMASI MUNCUL */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: lime;
+  border: none;
+  cursor: pointer;
+}
+
+#animationBox {
+  margin-top: 30px;
+  height: 200px;
+  position: relative;
+  border: 2px solid white;
+  overflow: hidden;
+}
+
+/* MAKANAN GERAK */
+.food {
+  width: 20px;
+  height: 20px;
+  background: yellow;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 0;
+  animation: moveFood 3s linear forwards;
+}
+
+@keyframes moveFood {
+  from { left: 0; }
+  to { left: 90%; }
+}
+
+/* JANTUNG */
+.heart {
+  width: 60px;
+  height: 60px;
+  background: red;
+  margin: auto;
+  border-radius: 50%;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<h1 class="fade-in">▶️ Mulai Petualangan</h1>
+<p class="fade-in">Energi dalam tubuh dimulai dari makanan</p>
+
+<!-- ORGAN -->
+<div>
+  <div class="organ" onclick="showOrgan(this, 'mulut')">Mulut</div>
+  <div class="organ" onclick="showOrgan(this, 'kerongkongan')">Kerongkongan</div>
+  <div class="organ" onclick="showOrgan(this, 'lambung')">Lambung</div>
+  <div class="organ" onclick="showOrgan(this, 'usus')">Usus Halus</div>
+</div>
+
+<div id="animationBox" class="fade-in"></div>
+
+<button onclick="nextStep()">➡ Lanjut</button>
+
+<script>
+let step = 0;
+
+/* RESET ZOOM */
+function resetZoom() {
+  document.querySelectorAll(".organ").forEach(o => {
+    o.classList.remove("zoom");
+  });
+}
+
+/* KLIK ORGAN */
+function showOrgan(element, organ) {
+  resetZoom();
+  element.classList.add("zoom");
+
+  let box = document.getElementById("animationBox");
+  box.innerHTML = "";
+  box.classList.remove("fade-in");
+  void box.offsetWidth; // reset animasi
+  box.classList.add("fade-in");
+
+  if (organ === "mulut") {
+    box.innerHTML = "<p>Mengunyah + enzim bekerja</p>";
+    createFood();
+  }
+
+  if (organ === "kerongkongan") {
+    box.innerHTML = "<p>Gerakan peristaltik mendorong makanan</p>";
+    createFood();
+  }
+
+  if (organ === "lambung") {
+    box.innerHTML = "<p>Asam lambung memecah makanan</p>";
+    createFood();
+  }
+
+  if (organ === "usus") {
+    box.innerHTML = "<p>Nutrisi diserap ke darah</p>";
+    createFood();
+  }
+}
+
+/* ANIMASI MAKANAN */
+function createFood() {
+  let food = document.createElement("div");
+  food.classList.add("food");
+  document.getElementById("animationBox").appendChild(food);
+}
+
+/* PINDAH STEP */
+function nextStep() {
+  step++;
+  let box = document.getElementById("animationBox");
+
+  box.innerHTML = "";
+  box.classList.remove("fade-in");
+  void box.offsetWidth;
+  box.classList.add("fade-in");
+
+  if (step === 1) {
+    box.innerHTML = "<h2>Sistem Peredaran Darah</h2><div class='heart'></div>";
+  }
+
+  if (step === 2) {
+    box.innerHTML = "<h2>Sistem Pernapasan</h2><p>Paru-paru bekerja</p>";
+  }
+
+  if (step === 3) {
+    box.innerHTML = "<h2>Sistem Ekskresi</h2><p>Ginjal menyaring darah</p>";
+  }
+
+  if (step > 3) {
+    box.innerHTML = "<h2>Semua Sistem Terintegrasi</h2>";
+  }
+}
+</script>
+
+</body>
+</html>
